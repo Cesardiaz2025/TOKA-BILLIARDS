@@ -1,0 +1,60 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0b0c0e;
+  --bg-2: #121317;
+  --surface: #17191f;
+  --surface-2: #1e2129;
+  --cream: #f3eee3;
+  --muted: #a8a29a;
+  --gold: #c9a35c;
+  --gold-2: #e6c98a;
+  --red: #d21f35;
+  --line: rgba(243, 238, 227, 0.14);
+  --wa: #22c15e;
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--bg); }
+
+.font-display { font-family: 'Oswald', 'Archivo', sans-serif; }
+.font-body { font-family: 'Archivo', system-ui, sans-serif; }
+
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(243, 238, 227, 0.16);
+}
+
+.carbon {
+  background-image:
+    radial-gradient(ellipse 70% 45% at 50% 0%, rgba(201, 163, 92, 0.16), transparent 65%),
+    radial-gradient(ellipse 55% 40% at 85% 70%, rgba(210, 31, 53, 0.12), transparent 65%),
+    repeating-linear-gradient(45deg, rgba(255,255,255,0.022) 0 2px, transparent 2px 6px),
+    repeating-linear-gradient(-45deg, rgba(255,255,255,0.022) 0 2px, transparent 2px 6px);
+}
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.floaty { animation: floaty 5s ease-in-out infinite; }
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track { animation: marquee 28s linear infinite; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.7s ease both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .floaty, .marquee-track, .fade-up { animation: none; }
+  html { scroll-behavior: auto; }
+}
